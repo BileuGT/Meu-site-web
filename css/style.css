@@ -1,0 +1,106 @@
+/* css/style.css */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto:wght@300;400&display=swap');
+
+:root {
+    --primary-color: #8b0000; /* Vermelho escuro (Lembra vida/RPG) */
+    --background-color: #121212;
+    --text-color: #e0e0e0;
+    --card-bg: #1e1e1e;
+    --nav-bg: #000000;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+}
+
+/* Cabeçalho e Navegação */
+header {
+    background-color: var(--nav-bg);
+    padding: 1rem 0;
+    border-bottom: 3px solid var(--primary-color);
+    position: sticky; /* Menu fica fixo no topo */
+    top: 0;
+    z-index: 1000;
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    flex-wrap: wrap; /* Se a tela for pequena, quebra linha */
+}
+
+nav ul li { margin: 0 15px; }
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: bold;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+
+nav a:hover { color: var(--primary-color); }
+
+/* Conteúdo Principal */
+main {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+    min-height: 80vh; /* Garante que o rodapé fique lá embaixo */
+}
+
+h1, h2 {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+h1 { text-align: center; font-size: 2.5rem; margin-bottom: 40px; }
+
+/* Estilo para as Imagens e Texto */
+.content-block {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    display: flex;
+    gap: 20px;
+    align-items: start;
+}
+
+/* Alterna lado da imagem nas páginas */
+.content-block:nth-child(even) { flex-direction: row-reverse; }
+
+.content-block img {
+    max-width: 300px;
+    width: 100%;
+    border-radius: 4px;
+    border: 2px solid var(--primary-color);
+}
+
+.text-box { flex: 1; }
+
+/* Rodapé */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: var(--nav-bg);
+    margin-top: 40px;
+    font-size: 0.8rem;
+    color: #666;
+}
+
+/* Responsividade para Celular */
+@media (max-width: 768px) {
+    .content-block { flex-direction: column !important; }
+    .content-block img { max-width: 100%; }
+}
